@@ -1,0 +1,16 @@
+# Local development files
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+.openai/

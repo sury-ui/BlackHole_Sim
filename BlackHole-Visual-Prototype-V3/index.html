@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive pixel-art black hole visual experiment.">
+<title>Black Hole — Visual Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"></span><div><h1>Black hole</h1><p>Visual prototype</p></div></div>
+  <div class="top-actions"><button id="pause" title="Pause animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><span>Pause</span></button><button id="fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><span>Fullscreen</span></button><button id="panelToggle" title="Toggle controls" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Controls</span></button></div>
+</header>
+<main id="workspace">
+  <section class="viewport" id="viewport" aria-label="Interactive black hole rendering">
+    <canvas id="scene" tabindex="0" aria-label="Black hole. Drag to orbit, scroll to zoom, use arrow keys to rotate."></canvas>
+    <div id="error" role="alert" hidden><h2>WebGL unavailable</h2><p>This prototype requires a browser with hardware acceleration enabled.</p></div>
+    <div class="scene-indicator"><span class="status-dot"></span><span id="status">Live rendering</span></div>
+    <div class="view-readout"><span>AZ <b id="az">000°</b></span><span>EL <b id="el">016°</b></span></div>
+    <div class="view-footer"><div class="view-presets" aria-label="Camera presets"><button data-view="perspective" class="selected">Perspective</button><button data-view="edge">Edge-on</button><button data-view="top">Top-down</button></div><div class="hint"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v6"/></svg> Drag to orbit <i></i> Scroll to zoom</div></div>
+  </section>
+  <aside id="panel" class="panel" aria-label="Visual controls">
+    <div class="panel-heading"><h2>Scene settings</h2><button id="reset" class="plain" title="Reset settings and camera"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2-5M4 4v5h5"/></svg> Reset</button></div>
+    <section class="settings">
+      <h3>Accretion disk</h3>
+      <div class="control"><label for="thickness">Thickness</label><output id="thicknessVal"></output><input id="thickness" type="range" min="0" max="100" value="86"></div>
+      <div class="control"><label for="radius">Outer radius</label><output id="radiusVal"></output><input id="radius" type="range" min="2.5" max="5.4" step=".05" value="3.5"></div>
+      <div class="control"><label for="brightness">Luminosity</label><output id="brightnessVal"></output><input id="brightness" type="range" min="20" max="170" value="112"></div>
+      <div class="control"><label for="speed">Rotation speed</label><output id="speedVal"></output><input id="speed" type="range" min="0" max="200" value="60"></div>
+    </section>
+    <section class="settings">
+      <h3>Pixel rendering</h3>
+      <div class="control"><label for="pixel">Pixel size</label><output id="pixelVal"></output><input id="pixel" type="range" min="1" max="6" step="1" value="3"></div>
+      <div class="control"><label for="grain">Grain</label><output id="grainVal"></output><input id="grain" type="range" min="0" max="100" value="75"></div>
+      <div class="palette-label">Color palette</div>
+      <div class="palettes" aria-label="Color palette"><button class="palette selected" data-palette="0" title="Ember" aria-label="Ember" aria-pressed="true"><span style="--a:#62240d;--b:#f68729;--c:#fff5c9"></span>Ember</button><button class="palette" data-palette="1" title="Solar" aria-label="Solar" aria-pressed="false"><span style="--a:#6b3410;--b:#f8bc43;--c:#fffbd7"></span>Solar</button><button class="palette" data-palette="2" title="Ion" aria-label="Ion" aria-pressed="false"><span style="--a:#34275e;--b:#8e7dec;--c:#d8f5ff"></span>Ion</button></div>
+    </section>
+    <section class="settings">
+      <h3>Render layers</h3>
+      <label class="toggle-row">Spherical void <input type="checkbox" id="sphere" checked><span class="toggle"></span></label>
+      <label class="toggle-row">Layered disk <input type="checkbox" id="disk" checked><span class="toggle"></span></label>
+      <label class="toggle-row">Camera-facing ring <input type="checkbox" id="ring" checked><span class="toggle"></span></label>
+      <div class="control ring-control"><label for="ringPower">Ring intensity</label><output id="ringPowerVal"></output><input id="ringPower" type="range" min="0" max="150" value="84"></div>
+      <label class="toggle-row">Starfield <input type="checkbox" id="stars" checked><span class="toggle"></span></label>
+    </section>
+    <div class="panel-footer"><span>Visual approximation</span><span>Physics pending</span></div>
+  </aside>
+</main>
+<script src="scene.js?v=3"></script>
+</body>
+</html>
